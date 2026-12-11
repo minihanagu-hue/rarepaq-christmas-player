@@ -34,7 +34,10 @@
       </div>
       <div class="transport">
         <button type="button" id="previous" aria-label="上一首">上一首</button>
-        <button type="button" id="toggle" class="primary" aria-label="播放">播放</button>
+        <button type="button" id="toggle" class="primary" data-state="play" aria-label="播放" title="播放">
+          <svg class="playback-icon play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4.5a1 1 0 0 1 1.5-.86l11 7.5a1 1 0 0 1 0 1.72l-11 7.5A1 1 0 0 1 8 19.5z"/></svg>
+          <svg class="playback-icon pause-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
         <button type="button" id="next" aria-label="下一首">下一首</button>
         <button type="button" id="fade" class="fade">淡出停止<span>約 3 秒</span></button>
         <button type="button" id="stop" class="stop">立即停止</button>

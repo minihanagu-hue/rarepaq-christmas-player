@@ -14,8 +14,9 @@
   function cancelFade(){if(fadeTimer!==null)clearInterval(fadeTimer);fadeTimer=null;fading=false;audio.volume=volume;}
   function controls(){
     const playing=loaded&&!audio.paused&&!audio.ended;
-    $('toggle').textContent=playing?'暫停':'播放';
+    $('toggle').dataset.state=playing?'pause':'play';
     $('toggle').setAttribute('aria-label',playing?'暫停':'播放');
+    $('toggle').title=playing?'暫停':'播放';
     $('play-state').textContent=fading?'淡出中':playing?'播放中':stopped?'已停止':audio.ended?'本首已播完':loaded?'已暫停':'尚未播放';
     $('previous').disabled=cursor===0&&repeat!=='queue';
     $('next').disabled=cursor===stage.tracks.length-1&&repeat!=='queue';
@@ -58,7 +59,7 @@
   async function start(){
     cancelFade();intended=true;stopped=false;const request=++token;message();
     try{await audio.play();}
-    catch(e){if(request===token&&e.name!=='AbortError'){intended=false;message('無法播放這首音樂。請確認整個播放器資料夾都已保留，再按一次播放。');}}
+    catch(e){if(request===token&&e.name!=='AbortError'){intended=false;message(location.protocol==='file:'?'無法播放這首音樂。請確認整個播放器資料夾都已保留，再按一次播放。':'暫時無法播放這首音樂，請檢查網路連線，再按一次播放。');}}
     finally{if(request===token)controls();else if(!intended)audio.pause();}
   }
   function select(index,play){
@@ -96,7 +97,7 @@
     else if(autoNext&&(cursor+1<stage.tracks.length||repeat==='queue'))move(1);
     else{intended=false;controls();$('play-state').textContent=autoNext?'清單已播完':'本首已播完，等待選曲';}
   });
-  audio.addEventListener('error',()=>{intended=false;cancelFade();audio.pause();message(`「${track().song}」無法載入。請保留 media 資料夾及所有音檔，或選擇其他曲目。`);controls();});
+  audio.addEventListener('error',()=>{intended=false;cancelFade();audio.pause();message(location.protocol==='file:'?`「${track().song}」無法載入。請保留 media 資料夾及所有音檔，或選擇其他曲目。`:`「${track().song}」暫時無法載入，請檢查網路連線，或稍後重新播放。`);controls();});
   for(const s of data.stages.slice(1)){
     const b=document.createElement('button');b.type='button';b.className='stage';b.dataset.stage=s.id;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','播放'+s.label);
     for(const [tag,cls,text] of [['span','stage-time',s.time],['strong','',s.label],['small','',s.description],['span','stage-mode',s.autoNext?(s.repeat==='queue'?'循環接播':'依序播完停止'):'播完一首停止']]){const el=document.createElement(tag);el.className=cls;el.textContent=text;b.append(el);}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#24513c">
+  <meta name="description" content="聆聽《聖誕走進部落・點亮啦里吧》，五首聖誕歌曲與不同編曲，陪你走進 Rarepaq 的團聚、祝福與陪伴。">
+  <meta property="og:title" content="聖誕走進部落・點亮啦里吧｜Rarepaq 音樂專輯">
+  <meta property="og:description" content="五首歌，陪你走進啦里吧的聖誕。按下播放，一起聽見家鄉的溫暖。">
+  <meta property="og:image" content="https://minihanagu-hue.github.io/rarepaq-christmas-player/media/art/album.webp">
+  <meta property="og:url" content="https://minihanagu-hue.github.io/rarepaq-christmas-player/listen/">
+  <meta property="og:type" content="music.album">
+  <link rel="canonical" href="https://minihanagu-hue.github.io/rarepaq-christmas-player/listen/">
+  <link rel="icon" href="../media/art/album.webp">
+  <title>聖誕走進部落・點亮啦里吧｜Rarepaq 音樂專輯</title>
+  <script>try{if(localStorage.getItem('rarepaq-theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script>
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="./visitor.css">
+  <script defer src="../playlist-data.js"></script>
+  <script defer src="./visitor.js"></script>
+</head>
+<body class="visitor">
+  <a class="skip-link" href="#songs">跳至歌曲清單</a>
+  <header class="masthead"><a class="brand" href="#top">Rarepaq<span>聖誕音樂企劃</span></a><nav aria-label="頁面導覽"><a href="#songs">歌曲清單</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切換夜間模式" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg><span>夜間模式</span></button></header>
+  <main id="top">
+    <section class="album-intro" aria-labelledby="album-title">
+      <div class="art-panel"><img class="album-cover" src="../media/art/album.webp" width="900" height="900" alt="聖誕走進部落・點亮啦里吧水彩專輯封面" fetchpriority="high"><p class="art-caption">故土、信仰、感恩與陪伴。</p></div>
+      <div class="album-story"><p class="eyebrow">Rarepaq · 2026 聖誕音樂專輯</p><h1 id="album-title">聖誕走進部落<span>・點亮啦里吧</span></h1><p class="english-title" lang="en">Christmas in Rarepaq<br>A Season of Love &amp; Light</p><p class="album-description">從回家的路、星光下的祝福，到一杯暖茶的陪伴。<br>五首歌，邀你一起走進啦里吧的聖誕。</p><button type="button" class="listen-start" id="start-album"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>聆聽整張專輯<span>5 首・約 20 分鐘</span></button>
+      <section class="listener" aria-label="音樂播放器"><div class="listener-heading"><div><p id="queue-label">專輯主版本</p><h2 id="now-title">聖誕走進部落</h2><p id="now-version">日系動畫版</p></div><p id="play-status" role="status" aria-atomic="true">按下播放，開始聆聽</p></div>
+        <div class="listen-transport"><button id="previous" type="button" class="listen-icon" aria-label="上一首" title="上一首"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h2v14H5zm14 0v14L9 12z"/></svg></button><button id="toggle" type="button" class="listen-primary" data-listen-toggle data-state="play" aria-label="播放" title="播放"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg><svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button id="next" type="button" class="listen-icon" aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button></div>
+        <div class="timeline"><span id="elapsed">0:00</span><input id="progress" type="range" min="0" max="242.4" step="0.1" value="0" aria-label="播放進度" disabled><span id="duration">4:02</span></div>
+        <fieldset class="listen-repeat"><legend>循環播放</legend><div class="repeat"><label><input type="radio" name="listen-repeat" value="off" checked><span>不循環</span></label><label><input type="radio" name="listen-repeat" value="track"><span>單曲循環</span></label><label><input type="radio" name="listen-repeat" value="queue"><span>清單循環</span></label></div></fieldset>
+        <label class="volume">音量<input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" aria-label="音量"><span id="volume-value">70%</span></label>
+        <p id="feedback" class="feedback" role="status" hidden></p><audio id="audio" preload="none"></audio>
+      </section></div>
+    </section>
+    <section class="song-section" id="songs" aria-labelledby="songs-title"><div class="song-heading"><div><p class="eyebrow">選一首喜歡的，慢慢聽</p><h2 id="songs-title" tabindex="-1">歌曲清單</h2></div><p id="collection-summary">5 首・20:20</p></div><div class="collections" role="group" aria-label="瀏覽歌曲版本"><button type="button" data-collection="main" aria-pressed="true">專輯主版本<span>5 首</span></button><button type="button" data-collection="all" aria-pressed="false">全部編曲<span>13 首</span></button></div><p class="collection-note">點選歌曲即可播放。切換分類時，正在播放的音樂會繼續。</p><ol class="tracks" id="tracks"></ol></section>
+    <footer><strong>聖誕走進部落・點亮啦里吧</strong><p>讓音樂，陪你多留一會兒。</p><span>Rarepaq · 音樂使用 Suno AI 製作 · 啦里吧聖誕系列水彩封面</span></footer>
+  </main>
+  <aside class="visitor-dock" aria-label="快速播放控制"><img id="dock-art" src="../media/art/01.webp" width="44" height="44" alt=""><div class="dock-info"><strong id="dock-title">聖誕走進部落</strong><span id="dock-version">日系動畫版</span></div><button type="button" data-listen-toggle data-state="play" class="listen-primary" aria-label="播放" title="播放"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg><svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button type="button" id="dock-next" class="listen-icon" aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button></aside>
+</body>
+</html>
